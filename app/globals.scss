@@ -1,0 +1,59 @@
+// todo: let's go above and beyond; make a settings modal that changes palettes.
+// Get some palettes online, hard-code them into an object, then we loop through it
+// and render dropdowns to select it.
+// update: next time nalang mag add ng dropdown or sm shi (bro folded under zero pressure)
+
+// to future proof: use 16-bit color rn
+// idk, do we even use the other half? that complicates fakhin things
+// yknow what I think thats a good idea. inthe gogh gallery, light and
+// dark themes are separate!
+
+// I think I'm def gonna just copy paste themes I like from that repo,
+// as that means there is some level of cohesion among all themes; none
+// are gonna look like they're out of place.
+
+// rose pine
+// gruvbox material dark
+// 
+
+:root {
+  [data-theme="rose-pine"] {
+    --color0: #26233a;
+    --color1: #eb6f92;
+    --color2: #31748f;
+    --color3: #f6c177;
+    --color4: #9ccfd8;
+    --color5: #c4a7e7;
+    --color6: #ebbcba;
+    --color7: #e0def4;
+
+  }
+
+  [data-theme="gruvbox-material-dark"] {
+    --color0: #3C3836;
+    --color1: #EA6962;
+    --color2: #A9B665;
+    --color3: #D8A657;
+    --color4: #7DAEA3;
+    --color5: #D3869B;
+    --color6: #89B482;
+    --color7: #D4BE98;
+  }
+
+  body {
+    background-color: var(--color0);
+    color: var(--color7);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--color1);
+    }
+  }
+}
+
+// dunno if I even wanna complete dis
+@media(prefers-color-scheme: light) {}

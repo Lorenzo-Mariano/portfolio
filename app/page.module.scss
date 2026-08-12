@@ -1,0 +1,19 @@
+.page {
+  margin: 0 auto;
+  max-width: 900px;
+  width: 100%;
+
+  .content {
+    display: flex;
+    flex-direction: column;
+
+    .me {
+      height: auto;
+      width: 300px;
+    }
+
+    .experience {
+      background-color: var(--color2);
+    }
+  }
+}

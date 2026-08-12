@@ -1,68 +1,78 @@
 import Image from "next/image";
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
+import Link from "next/link";
+import Form from "next/form";
+import { cookies } from "next/headers";
+import { refresh } from "next/cache";
+import { Themes } from "./layout";
+import { redirect } from "next/navigation";
 
 export default function Home() {
+  async function setTheme(formData: FormData) {
+    "use server";
+
+    console.log(formData);
+
+    const theme = formData.get("theme") as Themes;
+    console.log(theme);
+
+    await cookies().then((store) =>
+      store.set("theme", theme, {
+        path: "/",
+      }),
+    );
+    redirect("/");
+  }
+
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
+      <Form action={setTheme}>
+        <h2>balblablabla set theme here or smth</h2>
+        <input name="theme" value="gruvbox-material-dark" type="submit" />
+        <input name="theme" value="rose-pine" type="submit" />
+      </Form>
+      <main className={styles.content}>
         <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          className={styles.me}
+          loading="eager"
+          src="/capstone.jpg"
+          width={935}
+          height={1920}
+          alt="my face"
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
+        <section className="intro">
+          <h1>{"I'm Lorenzo Mariano"}</h1>
+          <h2>About Me</h2>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            I&apos;m Lorenzo Mariano. I am a passionate developer with a strong
+            interest in learning and exploring new technologies. My interests
+            span across programming, design, and interactive media. In my free
+            time, I enjoy working on creative side projects, honing my skills,
+            and engaging with projects that challenge my problem-solving
+            abilities.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+        <section className="links">
+          <Link href="https://github.com/Lorenzo-Mariano">My GitHub</Link>
+        </section>
+        <h3>Technical Skills</h3>
+        <ul>
+          <li>TypeScript</li>
+          <li>Git VCS</li>
+        </ul>
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Communication</li>
+          <li>asdfsadfs</li>
+        </ul>
+
+        <section className={styles.experience}>
+          <h3>My Experience</h3>
+          jobjobjob
+        </section>
+        <section className="projects">
+          <h1>sdlkfjksj</h1>
+        </section>
       </main>
     </div>
   );
