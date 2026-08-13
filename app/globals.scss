@@ -1,21 +1,3 @@
-// todo: let's go above and beyond; make a settings modal that changes palettes.
-// Get some palettes online, hard-code them into an object, then we loop through it
-// and render dropdowns to select it.
-// update: next time nalang mag add ng dropdown or sm shi (bro folded under zero pressure)
-
-// to future proof: use 16-bit color rn
-// idk, do we even use the other half? that complicates fakhin things
-// yknow what I think thats a good idea. inthe gogh gallery, light and
-// dark themes are separate!
-
-// I think I'm def gonna just copy paste themes I like from that repo,
-// as that means there is some level of cohesion among all themes; none
-// are gonna look like they're out of place.
-
-// rose pine
-// gruvbox material dark
-// 
-
 :root {
   [data-theme="rose-pine"] {
     --color0: #26233a;
@@ -40,9 +22,68 @@
     --color7: #D4BE98;
   }
 
+  [data-theme="ayaka"] {
+    --color0: #36283d;
+    --color1: #71ADE9;
+    --color2: #AB8CAE;
+    --color3: #9EA0D3;
+    --color4: #8BB8E9;
+    --color5: #E1B4CE;
+    --color6: #cedaeb;
+    --color7: #9098a4;
+  }
+
+  [data-theme="catppuccin-frappe"] {
+    --color0: #51576D;
+    --color1: #E78284;
+    --color2: #A6D189;
+    --color3: #E5C890;
+    --color4: #8CAAEE;
+    --color5: #F4B8E4;
+    --color6: #81C8BE;
+    --color7: #B5BFE2;
+  }
+
+  [data-theme="flexoki-dark"] {
+    --color0: #282726;
+    --color1: #AF3029;
+    --color2: #66800B;
+    --color3: #AD8301;
+    --color4: #205EA6;
+    --color5: #A02F6F;
+    --color6: #24837B;
+    --color7: #E6E4D9;
+  }
+
+  [data-theme="github-dark"] {
+    --color0: #000000;
+    --color1: #F78166;
+    --color2: #56D364;
+    --color3: #E3B341;
+    --color4: #6CA4F8;
+    --color5: #DB61A2;
+    --color6: #2B7489;
+    --color7: #FFFFFF;
+  }
+
+  [data-theme="miasma"] {
+    --color0: #222222;
+    --color1: #685742;
+    --color2: #5f875f;
+    --color3: #b36d43;
+    --color4: #78824b;
+    --color5: #bb7744;
+    --color6: #c9a554;
+    --color7: #d7c483;
+  }
+
   body {
     background-color: var(--color0);
     color: var(--color7);
+
+    a {
+      color: var(--color6);
+    }
 
     h1,
     h2,

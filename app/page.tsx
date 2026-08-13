@@ -3,9 +3,10 @@ import styles from "./page.module.scss";
 import Link from "next/link";
 import Form from "next/form";
 import { cookies } from "next/headers";
-import { refresh } from "next/cache";
 import { Themes } from "./layout";
 import { redirect } from "next/navigation";
+
+// commit add themes, make buttns work, etc.
 
 export default function Home() {
   async function setTheme(formData: FormData) {
@@ -30,6 +31,11 @@ export default function Home() {
         <h2>balblablabla set theme here or smth</h2>
         <input name="theme" value="gruvbox-material-dark" type="submit" />
         <input name="theme" value="rose-pine" type="submit" />
+        <input name="theme" value="ayaka" type="submit" />
+        <input name="theme" value="catppuccin-frappe" type="submit" />
+        <input name="theme" value="flexoki-dark" type="submit" />
+        <input name="theme" value="github-dark" type="submit" />
+        <input name="theme" value="miasma" type="submit" />
       </Form>
       <main className={styles.content}>
         <Image
@@ -37,7 +43,7 @@ export default function Home() {
           loading="eager"
           src="/capstone.jpg"
           width={935}
-          height={1920}
+          height={945}
           alt="my face"
         />
         <section className="intro">
@@ -52,26 +58,43 @@ export default function Home() {
             abilities.
           </p>
         </section>
-        <section className="links">
+        <section className={styles.links}>
           <Link href="https://github.com/Lorenzo-Mariano">My GitHub</Link>
+          <Link href="">lc.mariano.dev@gmail.com</Link>
         </section>
-        <h3>Technical Skills</h3>
-        <ul>
-          <li>TypeScript</li>
-          <li>Git VCS</li>
-        </ul>
-        <h3>Soft Skills</h3>
-        <ul>
-          <li>Communication</li>
-          <li>asdfsadfs</li>
-        </ul>
+        <h2>My Skills</h2>
+        <section className={styles.mySkills}>
+          <section className="technical-skills">
+            <h3>Technical Skills</h3>
+            <ul>
+              <li>TypeScript</li>
+              <li>Next.js</li>
+              <li>Laravel</li>
+              <li>Git VCS</li>
+            </ul>
+          </section>
+          <section className="soft-skills">
+            <h3>Soft Skills</h3>
+            <ul>
+              <li>Flexibility</li>
+              <li>Communication</li>
+              <li>Time Management</li>
+              <li>Teamwork</li>
+            </ul>
+          </section>
+        </section>
 
         <section className={styles.experience}>
-          <h3>My Experience</h3>
+          <h2>My Experience</h2>
           jobjobjob
         </section>
         <section className="projects">
-          <h1>sdlkfjksj</h1>
+          <h2>My Projects</h2>
+          <ul>
+            <li>Aniwiki</li>
+            <li>Capstone Project</li>
+            <li>Another one to sweeten the deal idk</li>
+          </ul>
         </section>
       </main>
     </div>

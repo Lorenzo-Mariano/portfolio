@@ -13,16 +13,21 @@ export const metadata: Metadata = {
   description: "About me, my projects and experience.",
 };
 
-// le problem last time; selecting theme from form didn't quite refresh
-// the page, it would seem.kfjasdlk;fsafsdafjasdjfklsjfljdslkfdjaldsfklajflkjdsfldjlkjflk;sjfsdj
-export type Themes = "rose-pine" | "gruvbox-material-dark";
+export type Themes =
+  | "rose-pine"
+  | "gruvbox-material-dark"
+  | "ayaka"
+  | "catppuccin-frappe"
+  | "flexoki-dark"
+  | "github-dark"
+  | "miasma";
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const theme = await cookies().then((res) => res.get("theme"));
 
   return (
     <html lang="en" className={raleway.className}>
-      <body data-theme={theme ? theme : "rose-pine"}>
+      <body data-theme={theme ? theme.value : "rose-pine"}>
         <Navbar />
         {children}
       </body>

@@ -12,8 +12,18 @@
       width: 300px;
     }
 
+    .links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .mySkills {
+      display: flex;
+      gap: 2rem;
+    }
+
     .experience {
-      background-color: var(--color2);
+      // background-color: var(--color2);
     }
   }
 }
