@@ -7,23 +7,33 @@
     display: flex;
     flex-direction: column;
 
-    .me {
-      height: auto;
-      width: 300px;
-    }
+    padding: 2rem 0;
+    gap: 1rem;
 
-    .links {
+    .intro {
       display: flex;
-      gap: 1rem;
+      gap: 0.5rem;
+
+      .me {
+        height: auto;
+        width: 200px;
+      }
+
+      .text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        .links {
+          display: flex;
+          gap: 1rem;
+        }
+      }
     }
 
     .mySkills {
       display: flex;
       gap: 2rem;
-    }
-
-    .experience {
-      // background-color: var(--color2);
     }
   }
 }
