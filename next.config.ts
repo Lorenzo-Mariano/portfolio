@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+    images: {
+        remotePatterns: [
+            new URL(
+                "https://vbxjhxkxx65ggjwq.public.blob.vercel-storage.com/**",
+            ),
+        ],
+    },
 };
 
 export default nextConfig;

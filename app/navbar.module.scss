@@ -5,3 +5,17 @@
   gap: 1rem;
   padding: 1rem;
 }
+
+.themes {
+  border-color: var(--color0);
+  background-color: var(--color0);
+
+  &::backdrop {
+    background-color: rgba($color: #000000, $alpha: 0.4);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+}
