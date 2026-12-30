@@ -57,8 +57,8 @@ export default async function Projects() {
                                             alt={item.pathname}
                                             // CSS will override; the idea is to not use fill
                                             // which takes the layout of parent (complex)
-                                            width={1600}
-                                            height={900}
+                                            width={700}
+                                            height={600}
                                             sizes="(max-width: 768px) 100vw, 768px"
                                         />
                                     );
